@@ -1,0 +1,13 @@
+{
+  "name": "deploy-pipeline",
+  "version": "1.0.0",
+  "description": "Self-hosted Netlify-style deploy pipeline with Caddy, preview/production deploys, and plugin ecosystem",
+  "scripts": {
+    "deploy:preview": "./deploy.sh preview",
+    "deploy:production": "./deploy.sh production",
+    "deploy:list": "./deploy.sh list",
+    "agent": "node scripts/agent.cjs"
+  },
+  "keywords": ["deploy", "caddy", "static-hosting", "preview", "ci-cd"],
+  "license": "MIT"
+}

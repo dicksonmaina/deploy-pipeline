@@ -1,0 +1,57 @@
+# Caddyfile - Self-hosted static hosting + CDN-style caching + preview/production deploys
+#
+# Install Caddy:
+#   sudo apt install -y debian-keyring debian-archive-keyring apt-transport-https
+#   curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | sudo gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+#   curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' | sudo tee /etc/apt/sources.list.d/caddy-stable.list
+#   sudo apt update && sudo apt install caddy
+#
+# Run:  sudo caddy run --config Caddyfile
+#
+# Caddy auto-handles HTTPS (via Let's Encrypt, free) and gzip/caching
+
+# Production site
+:80 {
+    root * /var/www/sites/production
+    file_server
+    encode gzip zstd
+
+    @static path *.css *.js *.png *.jpg *.svg *.woff2 *.ico *.json
+    header @static Cache-Control "public, max-age=31536000, immutable"
+
+    @html path *.html
+    header @html Cache-Control "public, max-age=3600"
+
+    redir /old-page /new-page 301
+}
+
+# Preview deployments - per-branch paths
+:80/preview/* {
+    root * /var/www/sites/previews
+    file_server
+    encode gzip zstd
+    browse
+
+    @static path *.css *.js *.png *.jpg *.svg *.woff2 *.ico *.json
+    header @static Cache-Control "public, max-age=31536000, immutable"
+}
+
+# HTTPS config (uncomment when you have a domain)
+# yourdomain.example {
+#     root * /var/www/sites/production
+#     file_server
+#     encode gzip zstd
+#
+#     @static path *.css *.js *.png *.jpg *.svg *.woff2 *.ico *.json
+#     header @static Cache-Control "public, max-age=31536000, immutable"
+#
+#     @html path *.html
+#     header @html Cache-Control "public, max-age=3600"
+# }
+#
+# yourdomain.example/preview/* {
+#     root * /var/www/sites/previews
+#     file_server
+#     encode gzip zstd
+#     browse
+# }

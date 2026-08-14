@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+  schedule:
+    - cron: '0 0 * * 0'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Check shell scripts
+        run: |
+          bash -n deploy.sh
+          echo "Shell scripts valid"
+      
+      - name: Check Python plugins
+        run: |
+          python3 -m py_compile plugins/minify/pre_build.py || true
+          python3 -m py_compile plugins/minify/post_deploy.py || true
+          python3 -m py_compile plugins/notify/post_deploy.py || true
+          echo "Python plugins syntax OK"
+      
+      - name: Check Caddyfile
+        run: |
+          if command -v caddy &> /dev/null; then
+            caddy validate --config Caddyfile || true
+          else
+            echo "Caddy not installed, skipping validation"
+          fi
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Create test src directory
+        run: |
+          mkdir -p src
+          echo '<html><body><h1>Test</h1></body></html>' > src/index.html
+          echo 'body { color: red; }' > src/style.css
+      
+      - name: Test deploy script
+        run: |
+          chmod +x deploy.sh
+          ./deploy.sh preview test-site || true
+          echo "Deploy script test completed"

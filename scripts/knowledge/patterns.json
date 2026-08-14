@@ -1,0 +1,19 @@
+{
+  "patterns": {
+    "caddy": "Use Caddy for static hosting — auto-HTTPS, gzip, caching",
+    "deploys": "Preview deploys per branch, production deploys to root",
+    "plugins": "Drop Python scripts in plugins/<name>/ with pre_build.py/post_deploy.py",
+    "edge": "Use Cloudflare Workers for genuine edge functions (free tier)",
+    "security": "Never commit secrets, validate inputs, rate limit endpoints",
+    "git": "Commit working states, never commit built assets"
+  },
+  "improvements": [
+    { "id": "add-ssl", "priority": "high", "effort": "30 minutes", "description": "Configure Caddy with Let's Encrypt SSL" },
+    { "id": "add-rollback", "priority": "high", "effort": "2 hours", "description": "Add deployment rollback capability" },
+    { "id": "add-build-cache", "priority": "medium", "effort": "3 hours", "description": "Cache built assets between deploys" },
+    { "id": "add-health-checks", "priority": "medium", "effort": "1 hour", "description": "Verify deployed sites respond correctly" },
+    { "id": "add-deploy-logs", "priority": "medium", "effort": "2 hours", "description": "Track deploy history with timestamps" },
+    { "id": "add-multisite", "priority": "low", "effort": "4 hours", "description": "Support multiple sites from one pipeline" },
+    { "id": "add-websocket", "priority": "low", "effort": "2 hours", "description": "Enable WebSocket support in Caddy" }
+  ]
+}
