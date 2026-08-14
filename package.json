@@ -6,8 +6,9 @@
     "deploy:preview": "./deploy.sh preview",
     "deploy:production": "./deploy.sh production",
     "deploy:list": "./deploy.sh list",
-    "agent": "node scripts/agent.cjs"
+    "agent": "node scripts/agent.cjs",
+    "test": "bash -n deploy.sh && python3 -m py_compile plugins/minify/pre_build.py plugins/minify/post_deploy.py plugins/notify/post_deploy.py"
   },
-  "keywords": ["deploy", "caddy", "static-hosting", "preview", "ci-cd"],
+  "keywords": ["deploy", "caddy", "static-hosting", "preview", "ci-cd", "self-hosted"],
   "license": "MIT"
 }
